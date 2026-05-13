@@ -20,7 +20,7 @@ export const Recommendations = () => {
 
   const fetchLatestRecommendation = async () => {
     try {
-      const { data, error } = await supabase
+      const { data } = await supabase
         .from('recommendations')
         .select('*')
         .eq('user_id', user?.id)

@@ -36,7 +36,7 @@ export const MacroChart = ({ protein, carbs, fat }: MacroChartProps) => {
             ))}
           </Pie>
           <Tooltip 
-            formatter={(value: number) => [`${value}g`, '']}
+            formatter={(value: number | string | Array<number | string>) => [`${value}g`, '']}
             contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
           />
         </PieChart>

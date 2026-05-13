@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Camera, UploadCloud, RefreshCw } from 'lucide-react';
+import { Camera, RefreshCw } from 'lucide-react';
 import { analyzeFoodImage } from '../lib/gemini';
 import { toast } from 'react-hot-toast';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -7,10 +7,21 @@ import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabase';
 import { NutritionCard } from '../components/NutritionCard';
 
+interface NutritionResult {
+  food_name: string;
+  calories: number;
+  protein_g: number;
+  carbs_g: number;
+  fat_g: number;
+  fiber_g?: number;
+  ai_comment?: string;
+  error?: string;
+}
+
 export const Home = () => {
   const [image, setImage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<any>(null);
+  const [result, setResult] = useState<NutritionResult | null>(null);
   const { user } = useAuth();
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -38,7 +49,6 @@ export const Home = () => {
       
       // Save to history if logged in
       if (user) {
-        const fileData = image.split(',')[1];
         const fileName = `scan-${Date.now()}.jpg`;
         const filePath = `${user.id}/${fileName}`;
         
@@ -67,6 +77,7 @@ export const Home = () => {
         }
       }
     } catch (error) {
+      console.error(error);
       toast.error("Erro ao analisar imagem.");
     } finally {
       setLoading(false);

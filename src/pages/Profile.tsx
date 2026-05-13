@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useProfile } from '../hooks/useProfile';
 import { useAuth } from '../contexts/AuthContext';
 import { User, Activity, Shield, Save } from 'lucide-react';
-import { supabase } from '../lib/supabase';
 
 export const Profile = () => {
   const { profile, loading, updateProfile } = useProfile();

@@ -18,11 +18,11 @@ export const NutritionCard = ({ data }: { data: any }) => {
       
       <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
         <div className="space-y-4">
-          <MacroRow icon={<Beef className="w-5 h-5 text-blue-500" />} label="Proteína" value={data.protein_g} color="bg-blue-500" />
-          <MacroRow icon={<Wheat className="w-5 h-5 text-green-500" />} label="Carboidratos" value={data.carbs_g} color="bg-green-500" />
-          <MacroRow icon={<Droplet className="w-5 h-5 text-amber-500" />} label="Gordura" value={data.fat_g} color="bg-amber-500" />
+          <MacroRow icon={<Beef className="w-5 h-5 text-blue-500" />} label="Proteína" value={data.protein_g} />
+          <MacroRow icon={<Wheat className="w-5 h-5 text-green-500" />} label="Carboidratos" value={data.carbs_g} />
+          <MacroRow icon={<Droplet className="w-5 h-5 text-amber-500" />} label="Gordura" value={data.fat_g} />
           {data.fiber_g !== undefined && (
-            <MacroRow icon={<Leaf className="w-5 h-5 text-emerald-500" />} label="Fibra" value={data.fiber_g} color="bg-emerald-500" />
+            <MacroRow icon={<Leaf className="w-5 h-5 text-emerald-500" />} label="Fibra" value={data.fiber_g} />
           )}
         </div>
         
@@ -40,7 +40,7 @@ export const NutritionCard = ({ data }: { data: any }) => {
   );
 };
 
-const MacroRow = ({ icon, label, value, color }: { icon: React.ReactNode, label: string, value: number, color: string }) => (
+const MacroRow = ({ icon, label, value }: { icon: React.ReactNode, label: string, value: number }) => (
   <div className="flex items-center justify-between">
     <div className="flex items-center space-x-3">
       {icon}
