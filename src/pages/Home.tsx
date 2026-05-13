@@ -5,7 +5,7 @@ import { toast } from 'react-hot-toast';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabase';
-import { NutritionCard } from '../components/NutritionCard';
+import { NutritionCard } from '../components/NutritionCard.tsx';
 
 interface NutritionResult {
   food_name: string;
